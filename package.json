@@ -1,0 +1,11 @@
+{
+  "name": "hollowbeat-ping-action",
+  "version": "1.0.0",
+  "description": "GitHub Action that checks in with Hollowbeat and reports the real row count.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

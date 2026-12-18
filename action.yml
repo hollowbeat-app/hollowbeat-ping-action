@@ -1,0 +1,66 @@
+name: 'Hollowbeat Ping'
+description: 'Check in with Hollowbeat after a job and report the real row count, so runs that succeed with 0 results still raise an alert.'
+author: 'Hollowbeat'
+branding:
+  icon: 'activity'
+  color: 'orange'
+inputs:
+  url:
+    description: >-
+      Your watch ping URL, e.g. https://hollowbeat.com/api/ping/YOUR-TOKEN.
+      Store it as a repository secret. A trailing /start or /fail is ignored.
+    required: false
+  monitor-url:
+    description: 'Alias for url. Used when url is empty.'
+    required: false
+  status:
+    description: >-
+      Which ping to send: auto (default), start, ok, or fail.
+      auto sends ok when the job succeeded so far and fail when an earlier step failed.
+    required: false
+    default: 'auto'
+  job-status:
+    description: 'Job status used by status: auto. Set it to ${{ job.status }} (done by default in the README examples).'
+    required: false
+  rows:
+    description: 'Number of rows or items the job produced. Sent as count. 0 is reported as status "empty".'
+    required: false
+  payload:
+    description: 'Optional JSON object, JSON array, or plain text to send. A JSON array is counted by its length unless rows is set.'
+    required: false
+  body:
+    description: 'Alias for payload. Used when payload is empty.'
+    required: false
+  output:
+    description: 'Optional short note stored with the ping (sent as output). Do not include secrets.'
+    required: false
+  timeout:
+    description: 'Timeout in seconds for each attempt (default 10).'
+    required: false
+    default: '10'
+  retries:
+    description: 'Extra attempts after the first one, for network errors, 429 and 5xx responses (default 3).'
+    required: false
+    default: '3'
+  fail-on-error:
+    description: 'Fail this step if the ping cannot be delivered (default true). Set false to log a warning instead.'
+    required: false
+    default: 'true'
+outputs:
+  delivered:
+    description: 'true when Hollowbeat accepted the ping (HTTP 200).'
+  http-status:
+    description: 'HTTP status code returned by Hollowbeat, or 0 if no response was received.'
+  outcome:
+    description: 'Outcome Hollowbeat recorded: ok, bad, fail, started, or ignored.'
+  reason:
+    description: 'Why Hollowbeat marked the run bad, failed, or ignored, if it did.'
+  watch:
+    description: 'Name of the watch that received the ping.'
+  kind:
+    description: 'Which ping was sent: start, ok, or fail.'
+  count:
+    description: 'The count that was sent, if any.'
+runs:
+  using: 'node24'
+  main: 'src/ping.js'
